@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <title>Salgados em Promissão | Peça no WhatsApp – Casa dos Salgados</title>
+  <meta name="description" content="Casa dos Salgados Promissão – peça seus salgados pelo WhatsApp. Fritos, assados, doces e combos para seu dia e seus eventos." />
+  <meta property="og:title" content="Casa dos Salgados Promissão" />
+  <meta property="og:description" content="Peça pelo WhatsApp. Fritos • Assados • Doces • Combos" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* *
+     * DESIGN "GOURMET / ARTESANAL"
+     * Atualizado para suportar cards de seção
+    */
+    :root {
+      /* Cores do branding original */
+      --brand-red: #E50914;
+      --brand-orange: #FF7A00;
+      --brand-yellow: #FFC300;
+      
+      /* Nova paleta "Gourmet" */
+      --bg: #FDFBF7; /* Bege bem claro (fundo) */
+      --text: #4A2C2A; /* Marrom escuro (textos) */
+      --text-muted: #7E6360; /* Marrom claro (descrições) */
+      --card-bg: #FFFFFF; /* Branco (cards) */
+      --border: #EDEAE5; /* Borda suave */
+      
+      /* Cores de Ação */
+      --whats-green: #25D366;
+      --whats-green-dark: #128C7E;
+      
+      /* Tipografia */
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Nunito', 'Helvetica Neue', sans-serif;
+      
+      /* Layout */
+      --radius: 12px;
+      --shadow: 0 8px 20px rgba(74, 44, 42, .08);
+      --container: min(1100px, 90%);
+    }
+    /* ============================================= */
+/* CSS DA SEÇÃO GALERIA (CARROSSEL)             */
+/* ============================================= */
+
+/* Define a área de visualização e habilita o scroll. */
+.gallery-carousel-wrapper {
+  overflow-x: auto; /* A MÁGICA: Habilita o scroll horizontal */
+  overflow-y: hidden; /* Esconde scroll vertical */
+  scroll-snap-type: x mandatory; /* Faz "parar" em cada item ao rolar */
+  -webkit-overflow-scrolling: touch; /* Melhora a fluidez no iOS */
+  padding-bottom: 16px; /* Espaço para a barra de scroll não ficar colada */
+
+  /* Customização da barra de scroll (Opcional, mas elegante) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent; /* thumb / track */
+}
+
+/* Para Chrome/Safari/Edge */
+.gallery-carousel-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+.gallery-carousel-wrapper::-webkit-scrollbar-track {
+  background: transparent; /* Fundo da barra invisível */
+}
+.gallery-carousel-wrapper::-webkit-scrollbar-thumb {
+  background-color: var(--border); /* Cor da barra de rolagem */
+  border-radius: 4px;
+}
+.gallery-carousel-wrapper::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted); /* Cor ao passar o mouse */
+}
+
+
+/* O "track" que segura todas as fotos. */
+.gallery-track {
+  display: flex; /* Coloca os itens lado a lado */
+  flex-wrap: nowrap; /* Impede que quebre a linha */
+  gap: 20px; /* Espaçamento entre as fotos */
+}
+
+/* Cada item (foto) do carrossel */
+.gallery-item {
+  flex: 0 0 75%; /* Em mobile, cada item ocupa 75% da tela (mostra um "pedaço" do próximo) */
+  scroll-snap-align: start; /* O "snap" para no início de cada item */
+  border-radius: var(--radius);
+  overflow: hidden; /* Garante que a imagem respeite a borda arredondada */
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  background: var(--card-bg); /* Fundo para o placeholder */
+}
+
+/* Regras para a IMAGEM REAL que você vai adicionar */
+.gallery-item img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover; /* Garante que a foto preencha o espaço sem distorcer */
+  display: block;
+}
+
+/* Regras do placeholder (Pode apagar esta regra depois de adicionar as fotos) */
+.gallery-placeholder {
+  width: 100%;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  color: var(--text-muted);
+  font-size: 20px;
+}
+
+/* Em telas maiores (desktop), as fotos ficam com tamanho fixo */
+@media (min-width: 768px) {
+  .gallery-item {
+    flex-basis: 320px; /* Largura fixa de 320px para cada foto no desktop */
+  }
+  .gallery-item img, .gallery-placeholder {
+    height: 400px; /* Um pouco mais altas no desktop */
+  }
+}
+/* ============================================= */
+/* FIM DO CSS DA GALERIA                        */
+/* ============================================= */
+
+    /* --- Reset Básico --- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+    a { color: var(--brand-orange); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* --- Layout & Componentes --- */
+    .container {
+      width: var(--container);
+      margin-inline: auto;
+    }
+    section {
+      padding: 60px 0;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      font-size: 18px;
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    /* Botão Principal (WhatsApp) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-family: var(--font-body);
+      padding: 14px 24px;
+      border-radius: 999px; /* Pill shape */
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--whats-green);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, .3);
+    }
+    .btn-primary:hover {
+      background: var(--whats-green-dark);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--card-bg);
+      border-color: var(--text-muted);
+    }
+    .btn-cta {
+      background: var(--brand-orange);
+      color: #fff;
+    }
+    .btn-cta:hover {
+      background: var(--brand-red);
+      transform: translateY(-2px);
+    }
+
+    /* --- Navegação (Header) --- */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 251, 247, .85); /* --bg com transparência */
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--brand-red); }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--brand-red);
+      border-bottom-color: var(--brand-red);
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; } /* Simplificado para mobile */
+    }
+
+    /* --- Seção: Hero (Home) --- */
+    #home {
+      padding-top: 80px;
+      padding-bottom: 80px;
+      text-align: center;
+    }
+    #home .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--brand-red);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    #home h1 {
+      font-size: clamp(38px, 6vw, 64px);
+      color: var(--text);
+    }
+    #home p {
+      font-size: clamp(18px, 2.5vw, 22px);
+      color: var(--text-muted);
+      margin: 16px 0 32px;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+    #home .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* --- Seção: Sobre --- */
+    #sobre { background: var(--card-bg); }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+    .sobre-grid h2 {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    .sobre-grid p {
+      color: var(--text-muted);
+      font-size: 17px;
+    }
+    .sobre-grid .since {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-red);
+      letter-spacing: 0.5px;
+    }
+    /* Placeholder para imagem */
+    .sobre-image-placeholder {
+      width: 100%;
+      height: 350px;
+      border-radius: var(--radius);
+      background: var(--border) url('https://via.placeholder.com/500x350/EDEAE5/4A2C2A?text=Casa+dos+Salgados') center/cover;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 768px) {
+      .sobre-grid { grid-template-columns: 1fr; }
+      .sobre-image-placeholder { order: -1; } /* Imagem primeiro no mobile */
+    }
+
+    /* --- Seção: Cardápio (NOVA ESTRUTURA) --- */
+    .menu-sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .menu-section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-section-card h3 {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      color: var(--brand-red);
+      border-bottom: 2px solid var(--brand-orange);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .menu-section-card ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      flex-grow: 1; /* Empurra o botão para baixo */
+    }
+    .menu-section-card li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .menu-section-card li:last-child {
+      border-bottom: none;
+    }
+    .menu-section-card .note {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 20px; /* Separador */
+    }
+    .menu-section-card .btn {
+      margin-top: 16px;
+    }
+
+    /* --- Seção: Encomendas (Kits) --- */
+    #encomendas { background: var(--bg); }
+    .kits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .kit-card {
+      background: var(--card-bg);
+      border: 2px dashed var(--brand-orange);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .kit-card:hover {
+      border-style: solid;
+      border-color: var(--brand-red);
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+    .kit-card h3 {
+      font-size: 24px;
+      color: var(--brand-red);
+    }
+    @media (max-width: 900px) {
+      .kits-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kits-grid { grid-template-columns: 1fr; }
+    }
+
+    /* --- Seção: Contato --- */
+    #contato { background: var(--card-bg); }
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    .contato-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .contato-card h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contato-card p {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .contato-card a {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .contato-card a:hover {
+      color: var(--brand-red);
+    }
+    @media (max-width: 768px) {
+      .contato-grid { grid-template-columns: 1fr; }
+    }
+
+    /* --- Rodapé (Footer) --- */
+    footer {
+      background: var(--text);
+      color: #fff;
+      padding: 40px 0;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-inner .logo {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      color: #fff;
+    }
+    .footer-inner .social-links a {
+      color: #fff;
+      opacity: 0.8;
+      margin-left: 16px;
+      font-weight: 600;
+    }
+    .footer-inner .social-links a:hover {
+      opacity: 1;
+      color: var(--brand-yellow);
+    }
+    .footer-inner small {
+      color: #fff;
+      opacity: 0.7;
+    }
+    @media (max-width: 600px) {
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+
+    /* --- Botão Flutuante WhatsApp --- */
+    .whats-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--whats-green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+      transition: all 0.2s ease;
+    }
+    .whats-fab:hover {
+      transform: translateY(-3px) scale(1.05);
+      background: var(--whats-green-dark);
+    }
+    .whats-fab svg {
+      width: 32px;
+      height: 32px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-logo">Casa dos<span> Salgados</span></a>
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#encomendas">Encomendas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+    <section id="home" class="container">
+      <span class="badge">Desde 2004 em Promissão–SP</span>
+      <h1 class="title">Sabor e tradição em cada mordida.</h1>
+      <p>Salgados fresquinhos, fritos e assados, doces e combos especiais. Peça agora pelo WhatsApp e receba em casa.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/5514997600263?text=Oi!%20Quero%20fazer%20um%20pedido.%20(Encontrei%20pelo%20site)" target="_blank" rel="noopener">
+          💬 Pedir pelo WhatsApp
+        </a>
+        <a class="btn btn-secondary" href="#cardapio">Ver cardápio</a>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container sobre-grid">
+        <div>
+          <span class="since">NOSSA HISTÓRIA</span>
+          <h2>A Casa dos Salgados desde 2004</h2>
+          <p>Há mais de duas décadas, a Casa dos Salgados é referência em Promissão, trazendo qualidade e sabor para o seu dia a dia e para seus eventos especiais.</p>
+          <p>Usamos ingredientes selecionados para garantir que você receba sempre o melhor: salgados fresquinhos, crocantes por fora e recheados por dentro.</p>
+        </div>
+        <div class="sobre-image-placeholder">
+          <a href="#"><img src="/img/exteriorCS.png" alt="Exterior da Casa dos Salgados em Promissão" /></a>
+          </div>
+      </div>
+    </section>
+
+    <section id="cardapio" class="container">
+      <h2 class="section-title">Nosso Cardápio</h2>
+      <p class="section-subtitle">Temos uma vasta seleção de salgados, bebidas e doces. Consulte!</p>
+      
+      <div class="menu-sections-grid">
+
+        <div class="menu-section-card">
+          <h3>Salgados Grandes - Frituras </h3>
+          <ul>
+            <li>Kibe </li>
+            <li>Bolinho de Carne </li>
+            <li>Coxinha de Carne </li>
+            <li>Coxinha de Frango </li>
+            <li>Coxinha de Queijo </li>
+            <li>Enroladinho de Salsicha </li>
+            <li>Risole de Presunto e Queijo </li>
+            <li>Espeto de Frango ao Bacon </li>
+            <li>Risole de Carne de Panela Desfiada </li>
+          </ul>
+          <p class="note">Preços e disponibilidade, consulte pelo WhatsApp.</p>
+          <a class="btn btn-cta" href="https://wa.me/5514997600263?text=Oi!%20Queria%20saber%20mais%20sobre%20as%20Frituras%20(salgados%20grandes)." target="_blank" rel="noopener">Consultar Opções</a>
+        </div>
+
+        <div class="menu-section-card">
+          <h3>Salgados Grandes - Assados </h3>
+          <ul>
+            <li>Frango com Catupiry </li>
+            <li>Calabresa com Catupiry </li>
+            <li>Cachorro Quente </li>
+            <li>Esfiha de Carne </li>
+            <li>Empada de Frango com Palmito </li>
+            <li>Empada de Frango com Requeijão e Azeitonas </li>
+            <li>Enroladinho de Presunto, Queijo e Tomate </li>
+            <li>Enroladinho de Presunto, Queijo e Catupiry </li>
+            <li>Bauru (Presunto, Queijo, Tomate e Cebola) </li>
+            <li>Focaccia a Moda da Casa </li>
+            <li>Baguete (Frango, Presunto, Queijo e Catupiry) </li>
+            <li>Baguete (Calabresa, Presunto, Queijo e Catupiry) </li>
+            <li>Hambúrguer (Presunto, Queijo e Tomate) </li>
+            <li>Hamburguer (Presunto e Cheddar) </li>
+            <li>Hamburguer (Presunto, Queijo, Tomate e Bacon) </li>
+          </ul>
+          <p class="note">Preços e disponibilidade, consulte pelo WhatsApp.</p>
+          <a class="btn btn-cta" href="https://wa.me/5514997600263?text=Oi!%20Queria%20saber%20mais%20sobre%20os%20Assados%20(salgados%20grandes)." target="_blank" rel="noopener">Consultar Opções</a>
+        </div>
+
+        <div class="menu-section-card">
+          <h3>Mini Salgadinhos - Fritos</h3>
+          <ul>
+            <li>Kibe </li>
+            <li>Bolinha de Queijo </li>
+            <li>Coxinha de Carne</li>
+            <li>Coxinha de Frango</li>
+            <li>Enroladinho de Salsicha</li>
+            <li>Espeto de Frango com Bacon</li>
+            <li>Travesseiro de Presunto e Queijo</li>
+          </ul>
+          <p class="note">Mínimo de 10 unidades.  Consulte preços no WhatsApp.</p>
+          <a class="btn btn-cta" href="https://wa.me/5514997600263?text=Oi!%20Queria%20saber%20mais%20sobre%20os%20Mini%20Fritos." target="_blank" rel="noopener">Consultar Opções</a>
+        </div>
+
+        <div class="menu-section-card">
+          <h3>Mini Salgadinhos - Assados</h3>
+          <ul>
+            <li>Esfiha de Carne </li>
+            <li>Cachorro Quente </li>
+            <li>Presunto, Queijo e Catupiry </li>
+            <li>Empada de Frango com Palmito </li>
+            <li>Calabresa com Catupiry </li>
+            <li>Frango com Catupiry </li>
+            <li>Focaccia (A Moda da Casa) </li>
+          </ul>
+          <p class="note">Mínimo de 10 unidades.  Consulte preços no WhatsApp.</p>
+          <a class="btn btn-cta" href="https://wa.me/5514997600263?text=Oi!%20Queria%20saber%20mais%20sobre%20os%20Mini%20Assados." target="_blank" rel="noopener">Consultar Opções</a>
+        </div>
+
+        <div class="menu-section-card">
+          <h3>Mini Salgadinhos - Especiais </h3>
+          <ul>
+            <li>Hamburguer com Cheddar </li>
+            <li>Hamburguer com Mussarela </li>
+            <li>Pastel de Carne </li>
+            <li>Risoles de Palmito (Contém frango e milho) </li>
+          </ul>
+          <p class="note">Mínimo de 10 unidades.  Consulte preços no WhatsApp.</p>
+          <a class="btn btn-cta" href="https://wa.me/5514997600263?text=Oi!%20Queria%20saber%20mais%20sobre%20os%20Mini%20Especiais." target="_blank" rel="noopener">Consultar Opções</a>
+        </div>
+
+        <div class="menu-section-card">
+          <h3>Bebidas [cite: 58]</h3>
+          <ul>
+            <li>Água </li>
+            <li>Água com Gás </li>
+            <li>Café da Casa </li>
+            <li>Suco 290ml (Sabores) </li>
+            <li>Suco 450ml (Sabores) </li>
+            <li>Suco 1L (Sabores) </li>
+            <li>Refrigerante 200ml </li>
+            <li>Refrigerante 290ml (Vidro) </li>
+            <li>Refrigerante 350ml </li>
+            <li>Refrigerante 600ml (Sabores) </li>
+            <li>Refrigerante 1L (Antartica, Coca-Cola) </li>
+            <li>Refrigerante 2L (Fanta, Sprite, Poty, Kuat, Roller) </li>
+            <li>Refrigerante 2L (Coca-Cola) </li>
+          </ul>
+          <p class="note">Preços e disponibilidade, consulte pelo WhatsApp.</p>
+          <a class="btn btn-cta" href="https://wa.me/5514997600263?text=Oi!%20Quais%20as%20Bebidas%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Consultar Opções</a>
+        </div>
+
+        <div class="menu-section-card">
+          <h3>Sobremesas</h3>
+          <ul>
+            <li>Pudim de Leite Condensado Tradicional</li>
+            <li>Porção de Mini Churros (Sabores)</li>
+          </ul>
+          <p class="note">Preços e disponibilidade, consulte pelo WhatsApp.</p>
+          <a class="btn btn-cta" href="https://wa.me/5514997600263?text=Oi!%20Quais%20as%20Sobremesas%20do%20dia%3F" target="_blank" rel="noopener">Consultar Opções</a>
+        </div>
+
+        <div class="menu-section-card">
+          <h3>Salgados para Revenda</h3>
+          <ul>
+            <li>Kibe </li>
+            <li>Coxinha de Carne / Frango / Queijo </li>
+            <li>Enroladinho de Salsicha </li>
+            <li>Risole de Presunto e Queijo </li>
+            <li>Risole de Carne de Panela Desfiada </li>
+            <li>Frango com Catupiry </li>
+            <li>Calabresa com Catupiry </li>
+            <li>Cachorro Quente </li>
+            <li>Esfiha de Carne </li>
+            <li>Empada de Frango com Palmito </li>
+            <li>Enroladinho (Presunto, Queijo e Tomate) </li>
+            <li>Enroladinho (Presunto, Queijo e Catupiry) </li>
+            <li>Bolinho de Carne </li>
+            <li>Espeto de Frango ao Bacon </li>
+            <li>Bauru (Presunto, Queijo, Tomate e Cebola)</li>
+            <li>Focaccia a Moda da Casa</li>
+            <li>Baguetes (Vários sabores)</li>
+            <li>Hambúrgueres (Vários sabores)</li>
+          </ul>
+          <p class="note">Preços especiais para revenda. Consulte no WhatsApp.</p>
+          <a class="btn btn-cta" href="https://wa.me/5514997600263?text=Oi!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Salgados%20para%20Revenda." target="_blank" rel="noopener">Consultar Opções</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="encomendas" class="container">
+      <h2 class="section-title">Encomendas para Festas</h2>
+      <p class="section-subtitle">Temos o kit perfeito para seu evento. Peça um orçamento!</p>
+      
+      <div class="kits-grid">
+        <a href="https://wa.me/5514997600263?text=Oi!%20Quero%20orçamento%20do%20Cento%20de%20Salgadinhos%20Tradicionais." target="_blank" rel="noopener" class="kit-card">
+          <h3>Cento Tradicional</h3>
+        </a>
+        <a href="https://wa.me/5514997600263?text=Oi!%20Quero%20orçamento%20do%20Cento%20de%20Salgadinhos%20Especiais." target="_blank" rel="noopener" class="kit-card">
+          <h3>Cento Especial </h3>
+        </a>
+      </div>
+    </section>
+    <section id="galeria">
+  <div class="container">
+    <h2 class="section-title">Nossa Galeria</h2>
+    <p class="section-subtitle">O sabor que você vê (e sente)</p>
+
+    <div class="gallery-carousel-wrapper">
+      
+      <div class="gallery-track">
+
+        <div class="gallery-item">
+          <img src="img/assado.png" alt="Descrição da Foto 1" />
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/baguete.png" alt="Descrição da Foto 2" />
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/comboMini.png" alt="Descrição da Foto 3" />
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/coxinhas.png" alt="Descrição da Foto 4" />
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/empada.png" alt="Descrição da Foto 5" />
+        </div>
+        
+        </div>
+    </div>
+  </div>
+  </section>
+
+    <section id="contato">
+      <div class="container">
+        <h2 class="section-title">Informações</h2>
+        <p class="section-subtitle">Veja nosso horário de atendimento e canais de contato.</p>
+        
+        <div class="contato-grid">
+          <div class="contato-card">
+            <h3>🕒 Horário</h3>
+            <p><strong>Seg–Sex:</strong> 07h–18h</p>
+            <p><strong>Sábado:</strong> 07h–13h</p>
+            <p style="font-size: 14px; margin-top: 8px;">Confirme pelo WhatsApp em feriados.</p>
+          </div>
+          
+          <div class="contato-card">
+            <h3>📞 Telefones</h3>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/5514997600263" target="_blank" rel="noopener">(14) 99760-0263</a></p>
+            <p><strong>Fixo:</strong> <a href="tel:+551435412256">(14) 3541-2256</a></p>
+          </div>
+
+          <div class="contato-card">
+            <h3>📱 Instagram</h3>
+            <p>Siga a gente e veja as novidades do dia!</p>
+            <p><a href="https://instagram.com/casadossalgadospromissao" target="_blank" rel="noopener">@casadossalgadospromissao</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <a href="#home" class="logo">Casa dos Salgados</a>
+        <br>
+        <small>© 2025 • Desde 2004 em Promissão/SP</small>
+      </div>
+      <div>
+        <span class="social-links">
+          <a href="https://instagram.com/casadossalgadospromissao" target="_blank" rel="noopener">Instagram</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whats-fab" href="https://wa.me/5514997600263?text=Oi!%20Quero%20fazer%20um%20pedido.%20(Encontrei%20pelo%20site)" aria-label="Pedir pelo WhatsApp" target="_blank" rel="noopener">
+    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.06 21.94L7.3 20.58C8.75 21.38 10.36 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 6.45 17.5 2 12.04 2M12.04 3.67C16.56 3.67 20.28 7.38 20.28 11.91C20.28 16.44 16.56 20.15 12.04 20.15C10.51 20.15 9.04 19.74 7.79 19L7.4 18.78L4.28 19.7L5.23 16.69L4.99 16.29C4.12 14.88 3.79 13.33 3.79 11.91C3.79 7.38 7.51 3.67 12.04 3.67M17.36 14.93C17.11 15.63 16.03 16.19 15.3 16.26C14.71 16.33 13.91 16.12 13.38 15.91C11.01 15.22 9.25 13.33 9.1 13.18C8.95 13.03 7.8 11.7 7.8 10.22C7.8 8.75 8.57 8.04 8.82 7.8C9.07 7.55 9.42 7.5 9.73 7.5C10.03 7.5 10.28 7.5 10.48 7.5C10.68 7.5 10.9 7.42 11.13 7.89C11.38 8.4 11.93 9.75 12 9.87C12.05 10 12.1 10.15 12.03 10.3C11.95 10.45 11.83 10.57 11.68 10.72C11.53 10.87 11.4 11 11.25 11.15C11.1 11.3 10.95 11.45 11.13 11.77C11.3 12.1 11.78 12.78 12.4 13.35C13.18 14.1 13.9 14.43 14.15 14.55C14.4 14.68 14.55 14.65 14.7 14.5C14.85 14.35 15.23 13.92 15.43 13.67C15.63 13.42 15.86 13.37 16.14 13.45C16.41 13.52 17.11 13.87 17.36 14.12C17.61 14.37 17.74 14.57 17.79 14.72C17.84 14.87 17.61 15.23 17.36 14.93Z" />
+    </svg>
+  </a>
+
+</body>
+</html>
+
